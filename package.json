@@ -11,11 +11,14 @@
     "@vercel/blob": "^2.8.1",
     "@vercel/functions": "^3.9.6",
     "sharp": "^0.35.4",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "type": "module",
   "scripts": {
     "dev": "node scripts/servidor.mjs",
     "demo:generar": "node scripts/generar-demo.mjs"
+  },
+  "overrides": {
+    "zod": "^4.6.7"
   }
 }
