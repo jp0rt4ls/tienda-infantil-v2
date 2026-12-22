@@ -1,0 +1,14 @@
+{
+  "name": "Tienda Infantil Ejemplo",
+  "short_name": "Tienda Ejemplo",
+  "description": "Pañalera y ropa de bebé en Villa Ejemplo, Provincia Ejemplo.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F5EC",
+  "theme_color": "#F2C14E",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "tienda-infantil-v2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tienda online y panel de gestión de una tienda infantil (copia con datos de ejemplo).",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.121.0",
+    "@vercel/blob": "^2.8.1",
+    "@vercel/functions": "^3.9.6",
+    "sharp": "^0.35.4",
+    "zod": "^4.4.3"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/servidor.mjs",
+    "demo:generar": "node scripts/generar-demo.mjs"
+  }
+}

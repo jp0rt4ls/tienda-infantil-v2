@@ -1,0 +1,606 @@
+/* Estilos del módulo "Pedido a proveedores" del panel.
+   Usan las variables que ya define admin.html (--durazno, --mar, --line…), así
+   que esto se ve como el resto del panel sin repetir la paleta.
+   Todo va con prefijo .pv- para no pisarle nada al panel que ya funciona.
+   Pensado para el celular primero: Ana arma los pedidos desde el teléfono. */
+
+#proveedores { display: none; padding: 18px 0 70px; }
+#proveedores.show { display: block; }
+.pv-wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+.pv-topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.pv-crumb { font-size: .82rem; color: var(--soft); font-weight: 700; }
+
+/* ---- el cartel de "en construcción" que ve Ana hasta que esto esté listo ---- */
+.pv-obra { background: #fff; border: 1px solid var(--line); border-radius: 24px;
+  box-shadow: var(--shadow); padding: 46px 28px; text-align: center; margin-top: 10px; }
+.pv-obra .pv-obra-ico { font-size: 3rem; line-height: 1; }
+.pv-obra h2 { font-size: 1.35rem; margin: 14px 0 6px; }
+.pv-obra p { color: var(--soft); font-weight: 600; font-size: .92rem; margin: 0 auto; max-width: 380px; }
+
+/* ---- pestañas internas del módulo ---- */
+.pv-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.pv-tabs::-webkit-scrollbar { display: none; }
+.pv-tab { border: 1px solid var(--line); background: #fff; color: var(--soft); border-radius: 999px;
+  padding: 9px 16px; font-weight: 700; font-size: .85rem; white-space: nowrap; flex: none; }
+.pv-tab.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* ---- piezas sueltas ---- */
+.pv-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: var(--shadow); padding: 14px; margin-bottom: 12px; }
+.pv-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px; }
+.pv-panel > h2 { font-size: 1.05rem; margin-bottom: 4px; }
+.pv-panel > .pv-sub { color: var(--soft); font-size: .84rem; font-weight: 600; margin-bottom: 12px; }
+
+.pv-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pv-row .pv-grow { flex: 1; min-width: 0; }
+
+.pv-btn { border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 12px;
+  padding: 10px 15px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .88rem; }
+.pv-btn:hover { border-color: var(--mar); }
+.pv-btn:disabled { opacity: .55; cursor: default; }
+.pv-btn-primary { background: var(--durazno); border-color: var(--durazno); color: #fff; }
+.pv-btn-primary:hover { background: var(--durazno-fuerte); border-color: var(--durazno-fuerte); }
+.pv-btn-danger { color: #C24545; }
+.pv-btn-danger:hover { background: #FDECEC; border-color: #E58A8A; }
+.pv-btn-sm { padding: 7px 11px; font-size: .8rem; border-radius: 10px; }
+
+.pv-input, .pv-select, .pv-textarea { width: 100%; border: 1px solid var(--line); background: #fff;
+  border-radius: 12px; padding: 11px 13px; font-weight: 600; font-size: .92rem; color: var(--text);
+  font-family: inherit; }
+.pv-input:focus, .pv-select:focus, .pv-textarea:focus { outline: none; border-color: var(--mar); }
+.pv-textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.pv-label { display: block; font-size: .78rem; font-weight: 800; color: var(--soft);
+  text-transform: uppercase; letter-spacing: .06em; margin: 0 0 5px; }
+.pv-campo { margin-bottom: 12px; }
+.pv-campos-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.pv-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+.pv-chip { border: 1px solid var(--line); background: #fff; color: var(--soft); border-radius: 999px;
+  padding: 7px 13px; font-weight: 700; font-size: .8rem; }
+.pv-chip.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+.pv-badge { font-size: .68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+  display: inline-block; white-space: nowrap; }
+.pv-badge.nuevo  { background: #E8F4F2; color: var(--mar); }
+.pv-badge.subio  { background: #FCE9E9; color: #C24545; }
+.pv-badge.bajo   { background: #EAF6EF; color: var(--ok); }
+.pv-badge.igual  { background: #F4F6F8; color: var(--soft); }
+.pv-badge.falta  { background: #FBF3DC; color: #B8860B; }
+.pv-badge.borrador { background: #F4F6F8; color: var(--soft); }
+.pv-badge.enviado  { background: #E8F4F2; color: var(--mar); }
+.pv-badge.recibido { background: #EAF6EF; color: var(--ok); }
+.pv-badge.cancelado{ background: #FCE9E9; color: #C24545; }
+
+/* ---- LOS PRECIOS LADO A LADO ----
+   Un cuadrante por lista, con el nombre de la lista arriba del precio. Ana
+   toca el que le cobran y ese queda como el precio vigente. En el celular
+   scrollean en horizontal antes que aplastarse hasta no leerse. */
+.pv-precio-grid { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch; }
+.pv-precio-celda { flex: 1 0 128px; border: 1.5px solid var(--line); background: #fff;
+  border-radius: 14px; padding: 9px 11px; text-align: left; cursor: pointer; transition: .12s; }
+.pv-precio-celda:hover { border-color: var(--mar); }
+.pv-precio-celda .pv-precio-lista { display: block; font-size: .68rem; font-weight: 800;
+  color: var(--soft); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-precio-celda .pv-precio-valor { display: block; font-family: 'Poppins', sans-serif;
+  font-weight: 700; font-size: 1.02rem; }
+.pv-precio-celda .pv-precio-nota { display: block; font-size: .68rem; font-weight: 700;
+  color: var(--soft); margin-top: 2px; }
+.pv-precio-celda.on { border-color: var(--durazno); background: #FFF6F2; box-shadow: 0 0 0 2px rgba(244,162,97,.35); }
+.pv-precio-celda.on .pv-precio-lista { color: var(--durazno-fuerte); }
+.pv-precio-celda.vacia { opacity: .5; }
+
+/* ---- tablas ---- */
+.pv-tabla-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pv-tabla { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.pv-tabla th { text-align: left; font-size: .7rem; font-weight: 800; color: var(--soft);
+  text-transform: uppercase; letter-spacing: .05em; padding: 8px 10px; border-bottom: 1.5px solid var(--line);
+  white-space: nowrap; }
+.pv-tabla td { padding: 9px 10px; border-bottom: 1px solid var(--line); font-weight: 600; vertical-align: middle; }
+.pv-tabla tr:last-child td { border-bottom: none; }
+.pv-tabla .pv-num { text-align: right; font-family: 'Poppins', sans-serif; font-weight: 700; white-space: nowrap; }
+.pv-tabla tr.pv-dudoso td { background: #FFFBF0; }
+.pv-tabla input.pv-input { padding: 6px 9px; font-size: .84rem; border-radius: 9px; }
+
+/* ---- avisos y vacíos ---- */
+.pv-alerta { border-radius: 14px; padding: 12px 14px; font-weight: 700; font-size: .88rem;
+  margin-bottom: 12px; border: 1px solid; }
+.pv-alerta.deuda { background: #FFF6F2; border-color: #F3C9B8; color: #9A4A2E; }
+.pv-alerta.ok    { background: #EAF6EF; border-color: #BCE2CC; color: #2C7A4F; }
+.pv-alerta.info  { background: #E8F4F2; border-color: #C9DCF3; color: #34588C; }
+
+.pv-vacio { text-align: center; padding: 34px 18px; color: var(--soft); font-weight: 600; font-size: .9rem; }
+.pv-vacio .pv-vacio-ico { font-size: 2rem; display: block; margin-bottom: 8px; }
+
+.pv-cargando { display: flex; align-items: center; gap: 10px; justify-content: center; padding: 26px;
+  color: var(--soft); font-weight: 700; font-size: .9rem; }
+.pv-spin { width: 17px; height: 17px; border: 2.5px solid var(--line); border-top-color: var(--durazno);
+  border-radius: 50%; animation: pv-girar .7s linear infinite; flex: none; }
+@keyframes pv-girar { to { transform: rotate(360deg); } }
+
+/* ---- totales ---- */
+.pv-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 12px 0 2px; border-top: 1.5px solid var(--line); margin-top: 8px; }
+.pv-total b { font-family: 'Poppins', sans-serif; font-size: 1.22rem; }
+.pv-total.saldo b { color: #C24545; }
+
+/* ---- resumen del pedido: abajo fijo en el celular, al costado en escritorio ---- */
+.pv-resumen-pedido { position: sticky; bottom: 0; z-index: 5; background: #fff; border: 1px solid var(--line);
+  border-radius: 16px; box-shadow: 0 -6px 24px rgba(47,58,69,.10); padding: 12px 14px; margin-top: 14px; }
+
+@media (min-width: 760px) {
+  .pv-columnas { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+  .pv-columnas .pv-resumen-pedido { position: sticky; top: 76px; bottom: auto; box-shadow: var(--shadow); margin-top: 0; }
+}
+@media (max-width: 480px) {
+  .pv-campos-2 { grid-template-columns: 1fr; }
+  .pv-obra { padding: 36px 20px; }
+}
+
+/* ===================================================================
+   Clases que pide el catálogo (proveedores-catalogo.js).
+   Van al final para no tocar nada de lo de arriba.
+   =================================================================== */
+
+/* cabeceras de pantalla */
+.pv-cab { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.pv-cab-tit { flex: 1; min-width: 180px; }
+.pv-cab-tit h2 { font-size: 1.15rem; }
+.pv-cab-tit p { color: var(--soft); font-size: .84rem; font-weight: 600; margin: 3px 0 0; }
+.pv-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.pv-hint { color: var(--soft); font-size: .8rem; font-weight: 600; margin-top: 6px; line-height: 1.45; }
+.pv-mini { font-size: .76rem; color: var(--soft); font-weight: 700; }
+.pv-conteo { font-size: .8rem; color: var(--soft); font-weight: 700; margin: 4px 0 10px; }
+.pv-aviso { background: #FBF3DC; border: 1px solid #EBD9A8; color: #7A5B12; border-radius: 12px;
+  padding: 10px 12px; font-size: .84rem; font-weight: 700; margin-bottom: 12px; }
+
+/* fichas de proveedor y renglones del catálogo */
+.pv-prov { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pv-prov .pv-grow { flex: 1; min-width: 140px; }
+.pv-item { background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: var(--shadow); padding: 13px 14px; margin-bottom: 10px; }
+.pv-item-cab { display: flex; align-items: flex-start; gap: 10px; justify-content: space-between; }
+.pv-item-nom { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .97rem; line-height: 1.25; }
+.pv-item-sub { font-size: .79rem; color: var(--soft); font-weight: 600; margin-top: 3px; }
+.pv-buscador { margin-bottom: 10px; }
+
+/* formularios */
+.pv-check { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: .9rem; cursor: pointer; }
+.pv-check input { width: 19px; height: 19px; accent-color: var(--durazno); flex: none; }
+.pv-check-fila { display: grid; place-items: center; }
+.pv-check-fila input { width: 20px; height: 20px; accent-color: var(--durazno); }
+.pv-input-precio { max-width: 116px; text-align: right; }
+
+/* precios lado a lado: los nombres que usa el catálogo */
+.pv-precio-celda { min-height: 66px; }
+.pv-precio-monto { display: block; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.02rem; }
+.pv-precio-antes { display: block; font-size: .68rem; font-weight: 700; color: var(--soft);
+  text-decoration: line-through; margin-top: 1px; }
+.pv-precio-tilde { display: block; font-size: .66rem; font-weight: 800; margin-top: 3px; color: var(--soft); }
+.pv-precio-celda.on .pv-precio-tilde { color: var(--durazno-fuerte); }
+.pv-sin-precio { color: var(--soft); font-size: .82rem; font-weight: 700; margin-top: 8px; }
+
+/* variantes de badge con los nombres del catálogo */
+.pv-badge-nuevo  { background: #E8F4F2; color: var(--mar); }
+.pv-badge-sube   { background: #FCE9E9; color: #C24545; }
+.pv-badge-baja   { background: #EAF6EF; color: var(--ok); }
+.pv-badge-igual  { background: #F4F6F8; color: var(--soft); }
+.pv-badge-no     { background: #FBF3DC; color: #B8860B; }
+.pv-badge-sin    { background: #F4F6F8; color: var(--soft); }
+.pv-badge-dudoso { background: #FFF1D6; color: #9A6B00; }
+
+/* pantalla de revisión */
+.pv-resumen { font-weight: 700; font-size: .92rem; }
+.pv-tabla-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pv-tabla-rev { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.pv-tabla-rev th { text-align: left; font-size: .68rem; font-weight: 800; color: var(--soft);
+  text-transform: uppercase; letter-spacing: .05em; padding: 8px 9px;
+  border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+.pv-tabla-rev td { padding: 9px; border-bottom: 1px solid var(--line); font-weight: 600; vertical-align: middle; }
+.pv-tabla-rev tr:last-child td { border-bottom: none; }
+.pv-fila-dudosa td { background: #FFFBF0; }
+
+/* barra fija de abajo (aplicar cambios / generar pedido) */
+.pv-barra-fija { position: sticky; bottom: 0; z-index: 6; background: rgba(255,255,255,.96);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); padding: 11px 0; margin-top: 14px;
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pv-barra-fija .pv-grow { flex: 1; min-width: 100px; }
+
+/* ---- pedidos a proveedor (proveedores-pedidos.js) ---- */
+.pv-debe  { color: #C24545; }                                    /* el debe de la cuenta corriente */
+.pv-haber { color: var(--ok); }                                  /* y el haber */
+.pv-item.on { border-color: var(--durazno); background: #FFF6F2; } /* renglón tildado para el pedido */
+
+/* ===================================================================
+   LA TABLA ESTILO EXCEL (proveedores-tabla.js)
+   Compacta a propósito: son ~500 renglones y Ana necesita ver muchos
+   de una. Header pegado arriba, filas bajitas, letra chica, y las dos
+   primeras columnas fijas para que al scrollear al costado siempre se
+   sepa de qué producto es cada precio.
+   =================================================================== */
+
+/* filtros de arriba */
+.pv-filtros { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.pv-filtros .pv-input.pv-grow { min-width: 160px; }
+.pv-filtro-marca { flex: 0 0 auto; width: auto; min-width: 150px; max-width: 220px;
+  padding: 8px 11px; font-size: .84rem; }
+
+/* la hoja */
+.pv-excel-wrap { overflow: auto; -webkit-overflow-scrolling: touch; max-height: min(64vh, 580px);
+  border: 1px solid var(--line); border-radius: 14px; background: #fff;
+  box-shadow: var(--shadow); position: relative; }
+/* El ancho de la columna Producto se usa en dos lugares: el ancho de la celda y
+   el "left" de Presentación, que va pegada a su derecha. Va en una variable
+   para que no se puedan desincronizar: si se corren, la segunda columna se
+   monta encima de la primera al scrollear. */
+.pv-excel { width: 100%; border-collapse: separate; border-spacing: 0;
+  font-size: .76rem; white-space: nowrap; --pv-prod: 320px; --pv-pres: 130px; }
+.pv-excel thead th { position: sticky; top: 0; z-index: 2; background: #fff; text-align: left;
+  font-size: .64rem; font-weight: 800; color: var(--soft); text-transform: uppercase;
+  letter-spacing: .04em; padding: 5px 7px; border-bottom: 1.5px solid var(--line);
+  vertical-align: bottom; }
+/* 28px en un <td> funciona como alto MÍNIMO: la fila crece sola si el nombre
+   necesita dos renglones. */
+.pv-excel td { height: 28px; padding: 3px 7px; border-bottom: 1px solid var(--line);
+  font-weight: 600; vertical-align: middle; }
+.pv-fila:hover td { background: #FAFBFC; }
+
+/* Producto y presentación quedan fijas a la izquierda al scrollear al costado.
+   El nombre se lee ENTERO: se parte en dos renglones si hace falta, sin "…" ni
+   recortes. Media lista son nombres tipo "BABYSEC (AZUL) ULTRA GDE X 60 X 3 PAQ
+   SUP HIPER" y cortados no se distinguen entre sí. */
+.pv-excel .pv-col-prod { position: sticky; left: 0; z-index: 1; background: #fff;
+  width: var(--pv-prod); min-width: var(--pv-prod); max-width: var(--pv-prod);
+  white-space: normal; overflow-wrap: anywhere; line-height: 1.25; font-weight: 700; }
+.pv-excel .pv-col-pres { position: sticky; left: var(--pv-prod); z-index: 1; background: #fff;
+  width: var(--pv-pres); min-width: var(--pv-pres); max-width: var(--pv-pres);
+  white-space: normal; overflow-wrap: anywhere; line-height: 1.25;
+  box-shadow: 1px 0 0 var(--line); color: var(--soft); }
+.pv-excel thead .pv-col-prod, .pv-excel thead .pv-col-pres { z-index: 3; }
+.pv-fila:hover .pv-col-prod, .pv-fila:hover .pv-col-pres { background: #FAFBFC; }
+
+/* headers que ordenan */
+.pv-th-ord { cursor: pointer; user-select: none; }
+.pv-th-ord:hover { color: var(--text); }
+.pv-th-ord.on { color: var(--durazno-fuerte); }
+.pv-th-lista { text-align: right; }
+.pv-th-nom { display: block; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+.pv-th-fecha { display: block; font-size: .6rem; font-weight: 700; color: var(--soft);
+  text-transform: none; letter-spacing: 0; opacity: .75; }
+.pv-flecha { font-size: .6rem; color: var(--durazno-fuerte); }
+
+/* las celdas de precio: se tocan para elegir cuál le cobran */
+.pv-celda-precio { text-align: right; cursor: pointer; font-family: 'Poppins', sans-serif;
+  font-weight: 600; font-variant-numeric: tabular-nums; }
+.pv-celda-precio:hover { background: #E8F4F2; }
+.pv-celda-precio:focus-visible { outline: 2px solid var(--mar); outline-offset: -2px; }
+.pv-celda-precio.on { background: #FFF0E9; color: var(--durazno-fuerte); font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--durazno); }
+.pv-celda-precio.pv-vacia { cursor: default; background: transparent; }
+.pv-celda-precio.pv-vacia:hover { background: transparent; }
+
+/* números y cantidad (en PAQUETES) */
+.pv-num-col { text-align: right; font-family: 'Poppins', sans-serif; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
+.pv-col-elegido { color: var(--durazno-fuerte); }
+.pv-col-sub { font-weight: 800; }
+.pv-col-cant { width: 66px; text-align: center; }
+.pv-cant-input { width: 52px; padding: 2px 5px; text-align: center; border: 1px solid var(--line);
+  border-radius: 8px; font-family: inherit; font-weight: 700; font-size: .76rem; color: var(--text);
+  background: #fff; -moz-appearance: textfield; }
+.pv-cant-input::-webkit-outer-spin-button,
+.pv-cant-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pv-cant-input:focus { outline: none; border-color: var(--mar); box-shadow: 0 0 0 2px rgba(122,160,214,.25); }
+.pv-col-menu { width: 34px; text-align: center; padding: 0 2px; }
+.pv-menu-btn { border: none; background: transparent; color: var(--soft); font-size: 1rem;
+  line-height: 1; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+.pv-menu-btn:hover { background: #F1F4F7; color: var(--text); }
+
+/* estados de fila (el aviso de "falta elegir precio" tiene que ganarle al de cargado) */
+.pv-fila-on td { background: #FFF6F2; }
+.pv-fila-falta td { background: #FBF3DC; }
+.pv-oculta { display: none !important; }
+.pv-bulto { font-size: .66rem; font-weight: 700; color: var(--soft); opacity: .8; }
+.pv-unido-ico { font-size: .7rem; margin-right: 3px; opacity: .7; }
+
+/* la barra de abajo con el total y el botón de generar */
+.pv-barra-pedido { justify-content: flex-start; }
+.pv-tot-caja { display: flex; flex-direction: column; line-height: 1.15; margin-right: auto; }
+.pv-tot-caja b { font-family: 'Poppins', sans-serif; font-size: 1.18rem; }
+.pv-tot-chico { font-size: .72rem; font-weight: 700; color: var(--soft); }
+.pv-tot-ojo { color: #B8860B; }
+.pv-fecha-corta { width: auto; flex: 0 0 auto; padding: 8px 10px; font-size: .82rem; }
+.pv-numero { font-family: 'Poppins', sans-serif; font-size: .76rem; font-weight: 700;
+  color: var(--soft); letter-spacing: .02em; white-space: nowrap; }
+
+/* el menú de cada fila: va en el body, si no lo recorta el scroll de la hoja */
+.pv-menu { position: fixed; z-index: 60; background: #fff; border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: 0 10px 30px rgba(47,58,69,.18); padding: 6px;
+  display: flex; flex-direction: column; gap: 2px; }
+.pv-menu-tit { font-size: .68rem; font-weight: 800; color: var(--soft); text-transform: uppercase;
+  letter-spacing: .05em; padding: 5px 8px 6px; border-bottom: 1px solid var(--line);
+  margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-menu button { text-align: left; border: none; background: transparent; padding: 9px 10px;
+  border-radius: 9px; font-family: inherit; font-weight: 700; font-size: .84rem; color: var(--text);
+  cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-menu button:hover { background: #F4F6F8; }
+.pv-menu button.pv-peligro { color: #C24545; }
+
+/* el modal de "Unir con..." */
+.pv-modal { position: fixed; inset: 0; z-index: 70; background: rgba(47,58,69,.35);
+  display: flex; align-items: flex-start; justify-content: center; padding: 36px 14px; }
+.pv-modal-caja { background: #fff; border-radius: 18px; box-shadow: 0 18px 50px rgba(47,58,69,.25);
+  padding: 16px; width: 100%; max-width: 480px; max-height: 80vh;
+  display: flex; flex-direction: column; gap: 10px; }
+.pv-modal-cab { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+.pv-lista-elegible { overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+  border-top: 1px solid var(--line); padding-top: 8px; min-height: 80px; }
+.pv-lista-elegible button { text-align: left; border: 1px solid var(--line); background: #fff;
+  border-radius: 11px; padding: 8px 10px; font-family: inherit; cursor: pointer; }
+.pv-lista-elegible button:hover { border-color: var(--mar); background: #F7FAFD; }
+.pv-eleg-nom { display: block; font-weight: 700; font-size: .86rem; color: var(--text); }
+.pv-eleg-sub { display: block; font-size: .74rem; font-weight: 600; color: var(--soft); margin-top: 2px; }
+
+/* En una notebook (1366) el panel se queda en 980px y la tabla tendría que
+   scrollear al costado sin necesidad. Le damos más aire solo a proveedores:
+   con esto entran las 8 columnas sin scroll horizontal. */
+@media (min-width: 1100px) {
+  #proveedores .pv-wrap { max-width: 1240px; }
+}
+@media (max-width: 1099px) {
+  .pv-excel { --pv-prod: 260px; }
+}
+@media (max-width: 700px) {
+  .pv-excel { --pv-prod: 200px; --pv-pres: 110px; }
+}
+@media (max-width: 560px) {
+  /* En el celular la que tiene que quedar fija es Producto: la presentación se
+     va con el scroll y así queda bastante más pantalla para los precios. */
+  .pv-excel { --pv-prod: 156px; --pv-pres: 92px; }
+  .pv-excel .pv-col-pres { position: static; box-shadow: none; }
+  .pv-excel .pv-col-prod { box-shadow: 1px 0 0 var(--line); }
+  .pv-barra-pedido { gap: 8px; }
+  .pv-numero { width: 100%; order: 9; }
+}
+
+/* ---- "Limpiar datos de prueba" (proveedores-precios.js) ---- */
+.pv-zona-riesgo { background: #FFF8F7; border: 1px solid #F0D2CB; border-radius: var(--r);
+  padding: 13px 14px; margin-top: 18px; }
+.pv-zona-riesgo h3 { font-family: 'Poppins', sans-serif; font-size: .92rem; margin: 0 0 4px; color: #9A4A2E; }
+.pv-lista-borrar { margin: 8px 0; padding-left: 20px; font-size: .82rem; line-height: 1.5; color: var(--text); }
+
+/* ===================================================================
+   PLANILLA BASE (.pv-planilla) — el mismo look "hoja de cálculo" de
+   .pv-excel (header pegado arriba, filas bajitas), pero genérico para
+   reusar en precios, historial, recepción, cuenta corriente y saldos.
+   =================================================================== */
+.pv-planilla-wrap { overflow: auto; -webkit-overflow-scrolling: touch; max-height: min(64vh, 580px);
+  border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+.pv-planilla { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .82rem; }
+.pv-planilla thead th { position: sticky; top: 0; z-index: 2; background: #fff; text-align: left;
+  font-size: .68rem; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: .04em;
+  padding: 7px 9px; border-bottom: 1.5px solid var(--line); vertical-align: bottom; }
+.pv-planilla td { height: 34px; padding: 5px 9px; border-bottom: 1px solid var(--line);
+  font-weight: 600; vertical-align: middle; }
+.pv-planilla tbody tr:last-child td { border-bottom: none; }
+.pv-planilla tbody tr:hover td { background: #FAFBFC; }
+.pv-planilla tfoot td { position: sticky; bottom: 0; background: #fff; border-top: 1.5px solid var(--line);
+  border-bottom: none; font-weight: 800; }
+.pv-planilla input.pv-input-tabla { width: 84px; padding: 5px 7px; font-size: .8rem; border-radius: 9px;
+  margin-left: auto; display: block; text-align: right; }
+
+/* filas expandibles del historial de pedidos (proveedores-pedidos.js) */
+.pv-fila-pedido { cursor: pointer; }
+.pv-fila-pedido.on td { background: #FFF6F2; }
+.pv-fila-detalle td { background: #FAFBFC; padding: 12px 14px; cursor: default; }
+.pv-fila-detalle:hover td { background: #FAFBFC; }
+
+/* ── Cargar pedido desde foto, PDF o Excel (proveedores-importar.js) ── */
+.pv-importar-btn { white-space: nowrap; }
+.pv-col-elegido.pv-manual::after { content: " ✏️"; font-size: .7rem; }
+.pv-imp-modal { padding: 20px 10px; }
+.pv-imp-caja { max-width: 760px; max-height: calc(100vh - 40px); overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+.pv-imp-opciones { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; border-radius: 16px; transition: background .12s; }
+.pv-imp-opciones.pv-imp-arrastrando { background: #F7FAFD; outline: 2px dashed var(--mar); outline-offset: 4px; }
+.pv-imp-opcion { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  border: 1.5px dashed var(--line); border-radius: 16px; padding: 22px 10px; cursor: pointer; }
+.pv-imp-opcion:hover { border-color: var(--mar); background: #F7FAFD; }
+.pv-imp-opcion span:last-child { color: var(--soft); font-size: .78rem; font-weight: 600; }
+.pv-imp-ico { font-size: 2rem; line-height: 1; }
+.pv-imp-leyendo { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 10px; text-align: center; }
+
+/* la planilla de revisión: un renglón por producto */
+.pv-imp-filtros { display: flex; gap: 7px; flex-wrap: wrap; }
+.pv-imp-tabla-wrap { overflow: auto; -webkit-overflow-scrolling: touch; flex: 1; min-height: 120px;
+  border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.pv-imp-tabla { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .82rem; }
+.pv-imp-tabla thead th { position: sticky; top: 0; z-index: 2; background: #fff; text-align: left;
+  font-size: .66rem; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: .04em;
+  padding: 7px 8px; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+.pv-imp-tabla td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.pv-imp-tabla tbody tr:last-child td { border-bottom: none; }
+.pv-imp-fila.pv-imp-duda td { background: #FFFCF3; }
+.pv-imp-fila.pv-imp-falta td { background: #FFF8F7; }
+.pv-imp-fila.pv-imp-fuera td { opacity: .5; }
+.pv-imp-col-estado { text-align: center; font-size: .92rem; width: 26px; }
+.pv-imp-col-leido { min-width: 160px; max-width: 220px; }
+.pv-imp-leido-txt { font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; }
+.pv-imp-nota-chica { font-size: .7rem; color: #7A5B12; font-weight: 700; margin-top: 2px; }
+.pv-imp-nota-repe { color: var(--mar); }
+.pv-imp-col-prod { min-width: 200px; max-width: 280px; }
+.pv-imp-prod-btn { display: block; width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+  border-radius: 9px; padding: 5px 7px; font-family: inherit; font-size: .82rem; color: var(--text); cursor: pointer;
+  line-height: 1.3; overflow-wrap: anywhere; }
+.pv-imp-prod-btn:hover { border-color: var(--mar); background: #F7FAFD; }
+.pv-imp-prod-btn span { color: var(--soft); font-weight: 600; }
+.pv-imp-prod-vacio { color: #B8860B; font-weight: 700; }
+.pv-imp-buscador { display: flex; flex-direction: column; gap: 5px; min-width: 220px; }
+.pv-imp-buscador .pv-input { padding: 6px 9px; font-size: .82rem; }
+.pv-imp-resultados { max-height: 180px; border-top: none; padding-top: 0; }
+.pv-imp-col-precio { min-width: 150px; }
+.pv-imp-col-precio .pv-select { padding: 6px 8px; font-size: .8rem; }
+.pv-imp-precio-manual { display: flex; align-items: center; gap: 4px; }
+.pv-imp-precio-manual .pv-input { padding: 6px 8px; font-size: .8rem; }
+.pv-imp-precio-obligado .pv-input { border-color: #EBD9A8; }
+.pv-imp-col-cant { width: 58px; }
+.pv-imp-col-cant .pv-cant-input { width: 50px; }
+.pv-imp-col-sub { white-space: nowrap; }
+.pv-imp-col-quitar { width: 30px; text-align: center; }
+
+.pv-imp-pie { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; }
+@media (min-width: 1100px) {
+  .pv-imp-caja { max-width: 1100px; }
+}
+@media (max-width: 700px) {
+  .pv-imp-col-leido { display: none; }
+}
+@media (max-width: 560px) {
+  .pv-imp-opciones { grid-template-columns: 1fr; }
+  .pv-imp-pie .pv-btn { flex: 1; }
+  .pv-imp-col-estado { position: sticky; left: 0; z-index: 1; background: inherit; }
+  .pv-imp-col-prod { position: sticky; left: 26px; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--line); }
+  .pv-imp-fila.pv-imp-duda .pv-imp-col-prod { background: #FFFCF3; }
+  .pv-imp-fila.pv-imp-falta .pv-imp-col-prod { background: #FFF8F7; }
+}
+
+/* ===================================================================
+   "Armar pedido" en texto libre (proveedores-armar.js)
+   Celular primero: la burbuja de carga apila sus 3 campos en pantallas
+   chicas y el botón de agregar queda grande y fácil de tocar. Va al FINAL
+   del archivo a propósito: las reglas de ancho de columna e input pisan a
+   las genéricas de .pv-planilla/.pv-cant-input, que empatan en especificidad
+   y ahí gana quien viene después en la cascada.
+   =================================================================== */
+
+.pv-carga-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: var(--shadow); padding: 14px; margin-bottom: 14px;
+  /* fija arriba mientras la lista de abajo scrollea, en celular y en PC */
+  position: sticky; top: 0; z-index: 5; }
+.pv-carga-burbuja { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.pv-carga-campo { flex: 1 1 180px; min-width: 140px; }
+.pv-carga-campo.pv-grow { flex: 2 1 220px; }
+.pv-carga-cant { flex: 0 1 90px; min-width: 76px; }
+.pv-carga-btn { flex: none; white-space: nowrap; }
+
+/* la lista del pedido: mismo look "hoja de cálculo" que .pv-planilla, con
+   inputs livianos adentro de cada celda para que se edite tocando */
+.pv-pedido-wrap { margin-bottom: 14px; }
+.pv-pedido-lista { table-layout: fixed; }
+.pv-pedido-lista td { vertical-align: middle; }
+.pv-pedido-prod { width: 38%; }
+.pv-pedido-talle { width: 18%; }
+.pv-pedido-cant { width: 9%; }
+.pv-pedido-lista input.pv-input-tabla,
+.pv-pedido-lista input.pv-cant-input { width: 100%; }
+.pv-pedido-lista .pv-input-precio { text-align: right; }
+.pv-pedido-lista .pv-num-col input { text-align: right; }
+.pv-pedido-lista td.pv-col-menu, .pv-pedido-lista th.pv-col-menu { width: 34px; }
+
+.pv-tot-etiqueta { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--soft); }
+
+@media (max-width: 560px) {
+  .pv-carga-burbuja { flex-direction: column; align-items: stretch; }
+  .pv-carga-campo, .pv-carga-campo.pv-grow, .pv-carga-cant { flex: 1 1 auto; min-width: 0; }
+  .pv-carga-btn { width: 100%; padding: 13px 15px; }
+  .pv-pedido-prod, .pv-pedido-talle { min-width: 120px; }
+}
+
+/* fila recién agregada (manual, pedido de prueba o importación): se ilumina
+   un instante y se apaga sola, para que el ojo la encuentre sin buscarla */
+@keyframes pv-fila-resaltada { from { background: #FFE3C2; } to { background: transparent; } }
+.pv-pedido-lista tr.pv-fila-nueva td { animation: pv-fila-resaltada 1.5s ease-out; }
+
+/* sin precio (no matcheó ningún precio de catálogo ni se cargó a mano): tono
+   distinto para detectarlas de un vistazo al revisar antes de generar */
+.pv-pedido-lista tr.pv-fila-sin-precio td { background: #FBF3DC; }
+
+/* precio editado a mano: el puntito lo distingue del precio de catálogo */
+.pv-precio-celda { display: flex; align-items: center; gap: 3px; }
+.pv-precio-celda input { flex: 1; min-width: 0; }
+.pv-precio-punto { flex: none; font-size: .75rem; line-height: 1; }
+
+/* ===================================================================
+   Recepción del pedido y dos formatos de salida (proveedores-pedidos.js)
+   =================================================================== */
+
+/* el selector "Orden de pedido" / "Con precios (interno)", arriba de los
+   botones de WhatsApp/mail/PDF/Excel/copiar */
+.pv-formato-sel { margin-bottom: 10px; }
+
+/* "No vino" / "Bonificado" en cada renglón de la recepción: dos iconos
+   chicos, uno al lado del otro, sin depender de hover */
+.pv-rec-acciones { width: 60px; text-align: center; padding: 0 2px; white-space: nowrap; }
+.pv-rec-acciones .pv-menu-btn { font-size: .95rem; padding: 3px 4px; }
+
+/* ===================================================================
+   Dashboard de compras y proveedores
+   (proveedores-dashboard.js + dashboard-*.js). Celular primero: las
+   tarjetas se apilan de a dos y los gráficos van uno abajo del otro.
+   =================================================================== */
+
+.pv-dash-filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.pv-dash-select-prov { flex: 0 1 220px; min-width: 160px; width: auto; }
+
+.pv-dash-tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+.pv-dash-tarjeta { background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: var(--shadow); padding: 13px 14px; display: flex; flex-direction: column; gap: 4px; }
+.pv-dash-tarjeta-rot { font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
+.pv-dash-tarjeta-val { font-family: 'Poppins', sans-serif; font-size: 1.25rem; font-weight: 700; }
+.pv-dash-tarjeta.pv-dash-mal .pv-dash-tarjeta-val { color: #C24545; }
+.pv-dash-tarjeta.pv-dash-bien .pv-dash-tarjeta-val { color: var(--ok); }
+
+.pv-dash-aviso-btn { display: block; width: 100%; text-align: left; border: none; cursor: pointer;
+  font-family: inherit; margin-bottom: 14px; }
+
+.pv-dash-seccion { font-family: 'Poppins', sans-serif; font-size: .82rem; font-weight: 700;
+  color: var(--soft); text-transform: uppercase; letter-spacing: .05em; margin: 18px 0 10px; }
+.pv-dash-seccion:first-of-type { margin-top: 4px; }
+
+.pv-dash-grafico-tit { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .98rem; margin-bottom: 2px; }
+.pv-dash-grafico .pv-hint { margin: 0 0 10px; }
+.pv-dash-grafico canvas { max-width: 100%; }
+
+/* alto fijo para que Chart.js sea responsive de verdad (necesita un padre
+   con tamaño, si no crece sin parar en cada resize) */
+.pv-dash-canvas-wrap { position: relative; height: 240px; }
+.pv-dash-canvas-wrap.pv-dash-canvas-alto { height: 320px; }
+
+/* semáforo de saldo: el puntito de color dice todo antes de leer el número */
+.pv-semaforo-fila { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.pv-semaforo-fila:last-child { border-bottom: none; }
+.pv-semaforo-punto { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+.pv-semaforo-punto.ok { background: var(--ok); }
+.pv-semaforo-punto.dif { background: #E0A93A; }
+.pv-semaforo-punto.sin-dato { background: #C7CDD3; }
+.pv-semaforo-nombre { flex: 1; min-width: 0; font-weight: 700; cursor: pointer; }
+.pv-semaforo-detalle { font-size: .78rem; color: var(--soft); font-weight: 600; text-align: right; }
+
+/* barras de saldo por proveedor: clicables, con el nombre a la izquierda */
+.pv-dash-barra-fila { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; }
+.pv-dash-barra-nombre { flex: 0 0 92px; font-size: .8rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-dash-barra-pista { flex: 1; background: #F1F4F7; border-radius: 999px; height: 16px; overflow: hidden; }
+.pv-dash-barra-valor { height: 100%; background: var(--durazno); border-radius: 999px; }
+.pv-dash-barra-monto { flex: 0 0 auto; font-size: .78rem; font-weight: 700; font-family: 'Poppins', sans-serif; }
+
+/* alerta de reposición: tarjeta arriba de todo, hasta 3 avisos */
+.pv-dash-alerta-repo { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+
+/* tablas chicas que usan los gráficos de Fase 2 (comparador, faltantes…) */
+.pv-dash-tabla-chica { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.pv-dash-tabla-chica th { text-align: left; font-size: .68rem; font-weight: 800; color: var(--soft);
+  text-transform: uppercase; letter-spacing: .04em; padding: 6px 8px; border-bottom: 1.5px solid var(--line); }
+.pv-dash-tabla-chica td { padding: 7px 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.pv-dash-tabla-chica td.pv-num-col { text-align: right; font-family: 'Poppins', sans-serif; }
+
+@media (min-width: 640px) {
+  .pv-dash-tarjetas { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 480px) {
+  .pv-dash-barra-nombre { flex-basis: 70px; }
+}

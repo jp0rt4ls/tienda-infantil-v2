@@ -1,0 +1,81 @@
+/* ============================================================
+   Escena "Destacado" del banner (la que se edita desde el panel).
+   Prendas flotando con los colores de la tienda.
+   Se suma a la rotación solo si /api/banner dice visible:true
+   (ver banner-destacado.js). Si no, este archivo no hace nada.
+   ============================================================ */
+.hero.hero-rot>.dt-scene{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s;}
+.hero.hero-rot.show-dt>.dt-scene{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s;}
+.hero.hero-rot.show-dt>.hero-in{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s;}
+
+.dt-scene{position:relative;z-index:2;display:grid;grid-template-columns:.85fr 1.3fr;gap:32px;align-items:center;--dt:#2F3A45;--dt-rosa:#F2C14E;}
+.dt-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;}
+.dt-badge{display:inline-flex;max-width:100%;background:var(--dt-rosa);color:#fff;border-radius:999px;padding:7px 15px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;overflow-wrap:anywhere;}
+.dt-scene .dt-title{margin:14px 0 10px;font-family:'Poppins',sans-serif;font-weight:600;font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.15;color:var(--dt);text-wrap:balance;overflow-wrap:anywhere;max-width:100%;}
+.dt-scene .dt-lead{font-size:1rem;color:#6B7683;margin:0 0 22px;max-width:36ch;overflow-wrap:anywhere;}
+.dt-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:100%;}
+
+/* prendas flotando  */
+.dt-cloud{position:relative;height:380px;min-width:0;}
+.dt-slot{position:absolute;}
+.dt-slot::after{content:"";position:absolute;left:22%;right:22%;bottom:-14px;height:12px;border-radius:50%;background:rgba(47,58,69,.12);filter:blur(4px);animation:dtShadow 6s ease-in-out infinite;animation-delay:inherit;}
+.dt-it{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0;cursor:pointer;color:var(--dt);text-decoration:none;animation-delay:inherit;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);}
+.dt-it.sin-link{cursor:default;}
+.dt-it img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:18px;filter:drop-shadow(0 18px 18px rgba(47,58,69,.16));transition:transform .35s ease;animation:dtFloat 6s ease-in-out infinite;animation-delay:inherit;}
+.dt-it.b{opacity:0;transform:translateY(24px) scale(.92);pointer-events:none;}
+.dt-cloud.alt .dt-it.a{opacity:0;transform:translateY(-24px) scale(.92);pointer-events:none;}
+.dt-cloud.alt .dt-it.b{opacity:1;transform:none;pointer-events:auto;}
+.dt-tag{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,8px);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;border-radius:999px;padding:6px 12px;font-family:'Poppins',sans-serif;font-weight:600;font-size:.76rem;color:var(--dt);box-shadow:0 6px 16px rgba(47,58,69,.14);opacity:0;transition:.3s;z-index:2;}
+.dt-it:hover img,.dt-it:focus-visible img{transform:scale(1.05) rotate(-1.5deg);}
+.dt-it:hover .dt-tag,.dt-it:focus-visible .dt-tag{opacity:1;transform:translate(-50%,0);}
+.dt-it:focus-visible{outline:2px dashed var(--dt);outline-offset:6px;border-radius:12px;}
+.dt-it.sin-foto img{display:none;}
+@media(hover:none){.dt-tag{opacity:1;transform:translate(-50%,0);}}
+
+/* posiciones según cuántas prendas hay (1, 2, 3, o 4 y más) */
+.dt-n1 .dt-s1{width:52%;height:94%;left:24%;top:2%;}
+.dt-n2 .dt-s1{width:44%;height:86%;left:3%;top:2%;animation-delay:0s;}
+.dt-n2 .dt-s2{width:44%;height:86%;right:3%;top:10%;animation-delay:-3s;}
+.dt-n3 .dt-s1{width:32%;height:64%;left:0;top:4%;animation-delay:0s;}
+.dt-n3 .dt-s2{width:32%;height:64%;left:34%;bottom:2%;animation-delay:-2s;}
+.dt-n3 .dt-s3{width:32%;height:64%;right:0;top:8%;animation-delay:-4s;}
+.dt-n4 .dt-s1{width:28%;height:50%;left:0;top:2%;animation-delay:0s;}
+.dt-n4 .dt-s2{width:28%;height:48%;left:23%;bottom:3%;animation-delay:-1.5s;}
+.dt-n4 .dt-s3{width:28%;height:50%;left:47%;top:0;animation-delay:-3s;}
+.dt-n4 .dt-s4{width:28%;height:48%;right:0;bottom:6%;animation-delay:-4.5s;}
+
+@media(max-width:820px){
+
+  .dt-scene{grid-template-columns:1fr;gap:18px;padding-bottom:22px;}
+  .dt-txt{align-items:center;text-align:center;}
+  .dt-scene .dt-lead{margin-inline:auto;}
+  .dt-cloud{height:330px;}
+  .dt-n1 .dt-s1{width:70%;height:94%;left:15%;top:2%;}
+  .dt-n2 .dt-s1{width:48%;height:84%;left:1%;top:4%;}
+  .dt-n2 .dt-s2{width:48%;height:84%;left:auto;right:1%;top:12%;}
+  .dt-n3 .dt-s1{width:47%;height:48%;left:2%;top:0;}
+  .dt-n3 .dt-s2{width:47%;height:48%;left:auto;right:2%;top:4%;}
+  .dt-n3 .dt-s3{width:47%;height:46%;left:26%;right:auto;top:auto;bottom:2%;}
+  .dt-n4 .dt-s1{width:46%;height:46%;left:2%;top:0;}
+  .dt-n4 .dt-s2{width:46%;height:46%;left:auto;right:2%;top:2%;bottom:auto;}
+  .dt-n4 .dt-s3{width:46%;height:44%;left:2%;top:auto;bottom:4%;}
+  .dt-n4 .dt-s4{width:46%;height:44%;left:auto;right:2%;bottom:2%;}
+}
+/* la vista previa "celular" del panel fuerza el diseño de celular en cualquier pantalla */
+  .dt-celu .dt-scene{grid-template-columns:1fr;gap:18px;padding-bottom:22px;}
+  .dt-celu .dt-txt{align-items:center;text-align:center;}
+  .dt-celu .dt-scene .dt-lead{margin-inline:auto;}
+  .dt-celu .dt-cloud{height:330px;}
+  .dt-celu .dt-n1 .dt-s1{width:70%;height:94%;left:15%;top:2%;}
+  .dt-celu .dt-n2 .dt-s1{width:48%;height:84%;left:1%;top:4%;}
+  .dt-celu .dt-n2 .dt-s2{width:48%;height:84%;left:auto;right:1%;top:12%;}
+  .dt-celu .dt-n3 .dt-s1{width:47%;height:48%;left:2%;top:0;}
+  .dt-celu .dt-n3 .dt-s2{width:47%;height:48%;left:auto;right:2%;top:4%;}
+  .dt-celu .dt-n3 .dt-s3{width:47%;height:46%;left:26%;right:auto;top:auto;bottom:2%;}
+  .dt-celu .dt-n4 .dt-s1{width:46%;height:46%;left:2%;top:0;}
+  .dt-celu .dt-n4 .dt-s2{width:46%;height:46%;left:auto;right:2%;top:2%;bottom:auto;}
+  .dt-celu .dt-n4 .dt-s3{width:46%;height:44%;left:2%;top:auto;bottom:4%;}
+  .dt-celu .dt-n4 .dt-s4{width:46%;height:44%;left:auto;right:2%;bottom:2%;}
+@media(prefers-reduced-motion:reduce){.dt-it img,.dt-slot::after{animation:none;}}
+@keyframes dtFloat{0%,100%{transform:translateY(0) rotate(-1.5deg);}50%{transform:translateY(-16px) rotate(1.5deg);}}
+@keyframes dtShadow{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(.8);opacity:.6;}}

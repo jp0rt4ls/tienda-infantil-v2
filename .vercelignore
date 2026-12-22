@@ -1,0 +1,9 @@
+index.html.backup
+*.backup
+
+# Las listas de precios de los proveedores son material interno: si se suben,
+# quedan servidas como archivo estático y cualquiera con la URL las abre.
+proveedores/
+
+.env
+.env.*

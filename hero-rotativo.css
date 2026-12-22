@@ -1,0 +1,16 @@
+/* ============================================================
+   Hero rotativo: la escena de la tienda y las escenas extra que se sumen
+   (hoy, el "Destacado" que se edita desde el panel). Todas comparten la
+   misma celda de grid, así el alto no salta al cambiar.
+   ============================================================ */
+.hero.hero-rot{display:grid;}
+.hero.hero-rot>.hero-in{grid-area:1/1;position:relative;z-index:1;align-self:center;transition:opacity .9s ease,visibility 0s linear .9s;}
+
+/* indicador de escenas (solo aparece si hay más de una) */
+.hero-dots{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;gap:8px;justify-content:center;}
+.hero-dots:has(> :only-child){display:none;}
+.hero-dot{width:34px;height:6px;border-radius:6px;border:0;padding:0;background:rgba(47,58,69,.15);cursor:pointer;position:relative;overflow:hidden;}
+.hero-dot i{position:absolute;inset:0;width:0;background:var(--text);opacity:.5;}
+.hero-dot.on i{animation:heroDotFill var(--d,8s) linear forwards;}
+.hero.paused .hero-dot.on i{animation-play-state:paused;}
+@keyframes heroDotFill{to{width:100%;}}

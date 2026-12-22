@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botón de arrepentimiento | Tienda Infantil Ejemplo</title>
+<meta name="description" content="Cancelá una compra hecha a distancia dentro de los 10 días corridos. Botón de arrepentimiento — Resolución 424/2020.">
+<link rel="canonical" href="https://tienda-infantil-jp0rt4ls.vercel.app/arrepentimiento.html">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/legales.css">
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <img src="/logo.png" alt="Tienda Infantil Ejemplo">
+  <a class="name" href="/">Tienda Infantil Ejemplo</a>
+  <a class="back" href="/">← Volver a la tienda</a>
+</div></div>
+
+<main>
+<article class="doc">
+
+  <h1>Botón de arrepentimiento</h1>
+  <p class="upd">Resolución 424/2020 · Art. 34, Ley 24.240 de Defensa del Consumidor</p>
+
+  <p class="lead">Si compraste por la web o por WhatsApp con envío, podés cancelar la compra dentro de los <strong>10 días corridos</strong> de recibido el producto, sin dar explicaciones y sin ningún costo.</p>
+
+  <div class="box menta">
+    <p><strong>No hace falta registrarse.</strong> Completá el formulario, tocá enviar y en la pantalla te aparece tu número de trámite. También te lo confirmamos por WhatsApp dentro de las 24 horas.</p>
+  </div>
+
+  <h2>Antes de empezar</h2>
+  <ul>
+    <li>El producto tiene que estar <strong>sin uso, con sus etiquetas y en su envase original</strong>.</li>
+    <li><strong>El costo de devolvernos el producto lo pagamos nosotros.</strong></li>
+    <li>Te devolvemos el importe total por el mismo medio de pago con el que abonaste.</li>
+    <li>Los pañales y artículos de higiene solo se aceptan con el <strong>envase cerrado</strong>.</li>
+    <li>Este derecho aplica a compras a distancia. Para una compra hecha en el local, mirá <a href="/cambios.html">Cambios y Devoluciones</a>.</li>
+  </ul>
+
+  <h2>Formulario de arrepentimiento</h2>
+
+  <form class="rev" id="frm" novalidate>
+    <div class="f">
+      <label for="nombre">Nombre y apellido *</label>
+      <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+    </div>
+    <div class="f">
+      <label for="tel">Teléfono de contacto *</label>
+      <input type="tel" id="tel" name="tel" autocomplete="tel" placeholder="0000 000000" required>
+    </div>
+    <div class="f">
+      <label for="fecha">Fecha en que recibiste el producto *</label>
+      <input type="date" id="fecha" name="fecha" required>
+    </div>
+    <div class="f">
+      <label for="detalle">Qué producto querés devolver *</label>
+      <textarea id="detalle" name="detalle" placeholder="Ej.: body manga larga talle 6, color rosa" required></textarea>
+      <p class="hint">Si tenés el número o la fecha del pedido, agregalo — nos ayuda a encontrarlo más rápido.</p>
+    </div>
+    <div class="f">
+      <label for="motivo">Motivo (opcional)</label>
+      <input type="text" id="motivo" name="motivo" placeholder="No es obligatorio explicar por qué">
+    </div>
+    <p class="err" id="err">Completá los campos marcados con * para poder generar tu número de trámite.</p>
+    <button type="submit" class="btn">Enviar solicitud</button>
+  </form>
+
+  <div class="ok" id="ok">
+    <h3>Listo, recibimos tu solicitud</h3>
+    <p>Este es tu número de identificación del trámite. Guardalo.</p>
+    <div class="code" id="code">—</div>
+    <p style="font-size:14px">Tocá el botón para enviárnoslo por WhatsApp. Dentro de las 24 horas te confirmamos la recepción y coordinamos el retiro del producto sin cargo para vos.</p>
+    <p><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a></p>
+  </div>
+
+  <h2>Otra vía de contacto</h2>
+  <p>Si preferís, podés ejercer el arrepentimiento escribiendo directamente por <a href="https://wa.me/5490000000000">WhatsApp al +54 9 0000 000000</a> o presentándote en Calle Ejemplo 123, Villa Ejemplo, en horario de local.</p>
+
+  <h2>Si necesitás reclamar</h2>
+  <p><a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" rel="noopener" target="_blank">Formulario de Defensa del Consumidor →</a></p>
+
+  <div class="otras">
+    <a href="/terminos.html">Términos y Condiciones</a><span>·</span>
+    <a href="/cambios.html">Cambios y Devoluciones</a><span>·</span>
+    <a href="/envios.html">Envíos y retiro</a><span>·</span>
+    <a href="/privacidad.html">Política de Privacidad</a><span>·</span>
+    <a href="/arrepentimiento.html">Botón de arrepentimiento</a>
+  </div>
+
+</article>
+</main>
+
+<footer class="mini">
+  © 2026 Tienda Infantil Ejemplo · Ana Ejemplo · CUIT 00-00000000-0 · Calle Ejemplo 123, Villa Ejemplo, Provincia Ejemplo
+</footer>
+
+<script>
+(function(){
+  var WA = "5490000000000";
+  var frm = document.getElementById('frm');
+  var err = document.getElementById('err');
+  var ok  = document.getElementById('ok');
+
+  function codigo(){
+    var d = new Date();
+    var p = function(n){ return String(n).padStart(2,'0'); };
+    var abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sin caracteres confundibles
+    var r = "";
+    for (var i=0;i<4;i++) r += abc.charAt(Math.floor(Math.random()*abc.length));
+    return "REV-" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + "-" + r;
+  }
+
+  function fechaLinda(v){
+    if(!v) return "";
+    var p = v.split("-");
+    return p.length===3 ? (p[2]+"/"+p[1]+"/"+p[0]) : v;
+  }
+
+  frm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nombre  = frm.nombre.value.trim();
+    var tel     = frm.tel.value.trim();
+    var fecha   = frm.fecha.value;
+    var detalle = frm.detalle.value.trim();
+    var motivo  = frm.motivo.value.trim();
+
+    if(!nombre || !tel || !fecha || !detalle){
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+
+    var id = codigo();
+    document.getElementById('code').textContent = id;
+
+    var msg =
+      "SOLICITUD DE ARREPENTIMIENTO\n" +
+      "N° de trámite: " + id + "\n\n" +
+      "Nombre: " + nombre + "\n" +
+      "Teléfono: " + tel + "\n" +
+      "Producto recibido el: " + fechaLinda(fecha) + "\n" +
+      "Producto a devolver: " + detalle +
+      (motivo ? ("\nMotivo: " + motivo) : "") +
+      "\n\nEjerzo el derecho de arrepentimiento previsto en el art. 34 de la Ley 24.240.";
+
+    document.getElementById('wa').href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+
+    frm.style.display = 'none';
+    ok.style.display = 'block';
+    ok.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+
+</body>
+</html>
